@@ -1,10 +1,15 @@
 {
   "extends": "./tsconfig.app.json",
-  "files": [
+  "include": [
     "env.d.ts",
-    "src/main.ts"
+    "src/**/*.ts",
+    "src/**/*.vue"
   ],
-  "include": [],
+  "exclude": [
+    "src/**/*.test.ts",
+    "src/**/*.spec.ts",
+    "src/**/__tests__/**"
+  ],
   "compilerOptions": {
     "composite": true,
     "paths": {
