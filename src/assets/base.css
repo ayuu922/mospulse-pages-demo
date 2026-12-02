@@ -1,0 +1,124 @@
+:root {
+  --color-primary: #087f72;
+  --color-primary-dark: #05665d;
+  --color-primary-soft: #dff3ee;
+  --color-primary-pale: #eff9f6;
+
+  /* Keep Element Plus interaction states on the MosPulse brand scale. */
+  --el-color-primary: var(--color-primary);
+  --el-color-primary-rgb: 8, 127, 114;
+  --el-color-primary-light-3: #52a59c;
+  --el-color-primary-light-5: #83c0b9;
+  --el-color-primary-light-7: #b5dad5;
+  --el-color-primary-light-8: #cae6e1;
+  --el-color-primary-light-9: var(--color-primary-soft);
+  --el-color-primary-dark-2: var(--color-primary-dark);
+  --color-danger: #ef5a52;
+  --color-danger-soft: #fff2ef;
+  --color-warning: #eea84b;
+  --color-info: #56847f;
+  --color-text-primary: #153d3a;
+  --color-text-regular: #496662;
+  --color-text-secondary: #78908c;
+  --color-background: #f5f7f3;
+  --color-surface: #fffefa;
+  --color-border: #d8e3df;
+  --color-border-light: #e7eeeb;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-card: 0 8px 24px rgba(28, 70, 64, 0.06);
+  --shadow-header: 0 1px 0 rgba(30, 70, 64, 0.08);
+  --duration-fast: 170ms;
+  --focus-outline: 2px solid #087f72;
+
+  --header-height: 68px;
+  --sidebar-width: 216px;
+  --content-max-width: 1680px;
+  --font-family:
+    "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", Inter,
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-numeric:
+    Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system,
+    BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--color-text-primary);
+  background: var(--color-background);
+  font-family: var(--font-family);
+  font-size: 14px;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
+::selection {
+  color: var(--color-text-primary);
+  background: var(--color-primary-soft);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.app.json",
+  "files": [
+    "env.d.ts",
+    "src/main.ts"
+  ],
+  "include": [],
+  "compilerOptions": {
+    "composite": true,
+    "paths": {
+      "@/*": ["./src/*"],
+      "@/router": ["./src/router/pagesDemoRouter.ts"],
+      "@/router/authGuard": ["./src/router/pagesDemoAuthGuard.ts"],
+      "@/components/dashboard/DashboardMapPanel.vue": [
+        "./src/components/dashboard/PagesDashboardMapPanel.vue"
+      ]
+    },
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.pages.tsbuildinfo"
+  }
+}
