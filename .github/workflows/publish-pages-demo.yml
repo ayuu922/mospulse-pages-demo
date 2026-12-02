@@ -1,0 +1,84 @@
+name: Publish MosPulse Pages demo
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/publish-pages-demo.yml"
+      - "deploy/pages_demo.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-demo
+  cancel-in-progress: false
+
+env:
+  INPUT_RELEASE: pages-demo-inputs-v1
+  INPUT_ARCHIVE: mospulse-pages-inputs.zip
+  INPUT_SHA256: 2430d9c8a78ed57115209e791ca6cc6c40e986774f622f9ac9a2e04124e00391
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Download the two-district build input
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$INPUT_RELEASE" --repo "$GITHUB_REPOSITORY" --pattern "$INPUT_ARCHIVE" --output "$RUNNER_TEMP/$INPUT_ARCHIVE"
+          printf '%s  %s\n' "$INPUT_SHA256" "$RUNNER_TEMP/$INPUT_ARCHIVE" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/$INPUT_ARCHIVE" -d frontend
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund
+
+      - name: Build static demo
+        working-directory: frontend
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          VITE_MAPGIS_BASEMAP_TOKEN: ${{ secrets.PAGES_MAPGIS_BASEMAP_TOKEN }}
+          VITE_DATA_SOURCE: processed
+          NODE_ENV: production
+        run: |
+          base="${PAGES_BASE_PATH%/}/"
+          export VITE_MAPGIS_BASE_URL="$base"
+          npm run build-only -- --base "$base"
+          bytes=$(find dist -type f -printf '%s\n' | awk '{ sum += $1 } END { printf "%.0f", sum }')
+          echo "Published site size: $bytes bytes"
+          test -f dist/index.html
+          test "$bytes" -le 1000000000
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
