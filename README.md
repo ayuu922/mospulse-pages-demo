@@ -14,6 +14,12 @@
 
 ![广州全量版首页态势，展示风险网格和热点暴露排行](docs/screenshots/dashboard.png)
 
+### 风险分析
+
+查看历史重建风险分布、网格详情和季度风险趋势。
+
+![广州全量版风险分析，展示历史重建风险网格与季度风险趋势](docs/screenshots/risk-analysis.png)
+
 ### 热点分析
 
 查看 Getis-Ord Gi* 热点分布、网格详情及季度变化。
